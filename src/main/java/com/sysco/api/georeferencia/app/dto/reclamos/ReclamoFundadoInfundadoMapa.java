@@ -30,6 +30,13 @@ public class ReclamoFundadoInfundadoMapa implements ConCoordenadas {
     private String mesanio;
     private Double montoreclamo;
     private String fechaate;
+    // Fechas que propone el sistema: inspección programada y citación a conciliación.
+    private String fechainspeccionprogramada;
+    private String fechacitacion;
+    // Lo que imprime el Formato 2: horas de las citas (la fecha máxima de notificación es fechalimitenotificacion).
+    private String horainspeccionprogramada;
+    private String horainspeccionhasta;
+    private String horacitacion;
     private String fecharesolconcil;
     private Integer asistioconciliacion;
     private String fechares;
@@ -50,9 +57,16 @@ public class ReclamoFundadoInfundadoMapa implements ConCoordenadas {
     private Integer resultadoreconsideracion;
     private String fecharesolrecon;
     private String fechanotificarecon;
+    // Plazos que fija el sistema al presentar la reconsideración y fecha en que se registró su resolución.
+    private String fechapresentarecon;
+    private String fechamaxresolrecon;
+    private String fechalimitenotificarecon;
+    private String fecharegistroresolrecon;
     private Integer resultadoapelacion;
     private String fecharesolapela;
     private String fechanotificaapela;
+    private String fechapresentaapela;
+    private String fechamaxenvioapela;
     private Integer revocado;
     // SI, NO, NA (la conciliación no se notifica).
     private String notificacion;
@@ -70,6 +84,8 @@ public class ReclamoFundadoInfundadoMapa implements ConCoordenadas {
     private String notificador;
     private String usuarioresolvio;
     private String fechainspeccion;
+    // Día en que se digitó la inspección externa.
+    private String fecharegistroinspeccion;
     private String resultadoinspeccion;
     // Inspección interna (texto recortado a 300) y externa (observación del medidor, recortada a 200).
     private String observacioninspeccion;
