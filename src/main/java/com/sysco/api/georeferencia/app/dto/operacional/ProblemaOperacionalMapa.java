@@ -44,4 +44,11 @@ public class ProblemaOperacionalMapa {
     private Double lon;
     private Double lat;
     private String origencoordenada;
+    private String codigosunass;
+    private Integer solicitudescliente;
+    private String propietario;
+    private String codsector;
+    private String solicitante;
+    private String direccion;
+    private String codsuccliente;
 }

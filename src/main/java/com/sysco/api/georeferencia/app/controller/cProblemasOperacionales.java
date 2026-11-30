@@ -1,6 +1,7 @@
 package com.sysco.api.georeferencia.app.controller;
 
 import com.sysco.api.georeferencia.app.dto.operacional.FiltroProblemasOperacionalesRequest;
+import com.sysco.api.georeferencia.app.dto.operacional.OpcionFiltroOperacional;
 import com.sysco.api.georeferencia.app.dto.operacional.ProblemaOperacionalMapa;
 import com.sysco.api.georeferencia.app.excepciones.GenericoExcepcion;
 import com.sysco.api.georeferencia.app.seguridad.tokens_webflux;
@@ -33,6 +34,19 @@ public class cProblemasOperacionales {
                 .flatMap(userLogin -> this.service.listarProblemasOperacionales(filtro))
                 .flatMap(GenericoExcepcion::success)
                 .doOnSuccess(response -> log.info("Operación exitosa: Problemas operacionales obtenidos"))
+                .doOnError(error -> log.error("Error en Operación: {}", error.getMessage()))
+                .onErrorResume(GenericoExcepcion::error);
+    }
+
+    // Listas de los filtros (localidades y tipos de problema), para elegirlos antes de buscar.
+    @GetMapping("/problemas/filtros")
+    public Mono<ResponseEntity<response_generic<List<OpcionFiltroOperacional>>>> listarFiltros(
+            @RequestHeader(value = HttpHeaders.AUTHORIZATION) String authHeader
+    ) {
+        return this.tokenFunction.DecodeToken(authHeader)
+                .flatMap(userLogin -> this.service.listarFiltros())
+                .flatMap(GenericoExcepcion::success)
+                .doOnSuccess(response -> log.info("Operación exitosa: filtros de problemas operacionales obtenidos"))
                 .doOnError(error -> log.error("Error en Operación: {}", error.getMessage()))
                 .onErrorResume(GenericoExcepcion::error);
     }
