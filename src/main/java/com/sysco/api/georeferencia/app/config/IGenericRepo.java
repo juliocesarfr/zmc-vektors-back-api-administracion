@@ -22,7 +22,7 @@ public class IGenericRepo {
     }
     public JdbcTemplate jTemplateGIS()
             throws SAXException, IOException, ParserConfigurationException {
-        return new JdbcTemplate(db.gisDataSource());
+        return new JdbcTemplate(db.gisDataSourceDeLaPeticion());
     }
     public HttpEntity<String> recuperaHeaders(String tokens) {
         HttpHeaders headers = new HttpHeaders();
